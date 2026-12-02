@@ -11,7 +11,7 @@ The stack is a suite of different apps, each deployed using CapRover. It can be 
 Most work happens in:
 
 - `caprover/gc-stack-deploy`: Python package (`src/gc_stack_deploy/stack_deploy.py`, with `example_configs/stack.example.yaml`) to deploy the app stack on an existing CapRover installation
-- `caprover/one-click-apps/v4/apps`: a custom repository of caprover apps, built and published by CI
+- `caprover/one-click-apps/v5/apps`: a custom repository of caprover apps, built and published by CI
 
 Other folders:
 
