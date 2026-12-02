@@ -247,7 +247,7 @@ CREATE DATABASE superset_metastore;
 
 Apache Superset requires a `SECRET_KEY` for securing sessions and other cryptographic functions such as encrypting sensitive information in the database.
 
-Our [Superset one-click app](one-click-apps/v4/apps/superset-only.yml) defaults to using a new `SECRET_KEY` on each deploy. If you re-deploy Superset against an existing database with a different `SECRET_KEY`, you will see an error on the front end: "An error occurred while fetching databases: Invalid decryption key,' and in the logs the same ValueError will be raised.
+Our [Superset one-click app](one-click-apps/v5/apps/superset-only.yml) defaults to using a new `SECRET_KEY` on each deploy. If you re-deploy Superset against an existing database with a different `SECRET_KEY`, you will see an error on the front end: "An error occurred while fetching databases: Invalid decryption key,' and in the logs the same ValueError will be raised.
 
 If you need to retrieve a lost `SECRET_KEY` from a previous CapRover deployment (e.g. if CapRover has fatally crashed and you need to re-set up CapRover and Superset), one option is to find it in `config-captain.json` as described in [CapRover has crashed and you need to access app config](#caprover-has-crashed-and-you-need-to-access-app-config).
 
