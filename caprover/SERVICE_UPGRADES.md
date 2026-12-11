@@ -4,12 +4,12 @@ This document describes how to upgrade components in the Guardian Connector stac
 
 There are two distinct upgrade paths, depending on what you are changing:
 
-1. **CapRover upgrades** – upgrading the CapRover server itself  
+1. **CapRover upgrades** – upgrading the CapRover server itself
 2. **Service upgrades** – upgrading one or more deployed application images
 
 Service upgrades can be performed in two alternative ways, depending on scale and workflow:
 
-- **Option A:** Manual image upgrades via the CapRover UI  
+- **Option A:** Manual image upgrades via the CapRover UI
 - **Option B:** Batch upgrades to a service across many Guardian Connectorinstances using the `caprover-batch-deploy` tool
 
 Use the sections below to jump directly to the relevant procedure.
@@ -28,7 +28,6 @@ However, as noted on that page:
 > CapRover allows in-place updates to be installed. However, always read the change logs before updating your CapRover. There might be breaking changes that you need to be aware of. The update usually takes around 60 seconds and your CapRover may become unresponsive until the update process is finished. Your apps will stay functional and responsive during this time, except for a very short period of 10 seconds or less.
 
 CapRover updates can take a few minutes, and you might see service downtime or nginx errors during and shortly after the update.
-
 
 ## Manual image upgrades via CapRover UI
 
@@ -49,7 +48,7 @@ We keep this tool in a private repository as it is built to work with our own Ke
 For CMI-managed deployments, service upgrades follow a structured release and validation workflow to ensure stability across all Guardian Connector instances:
 
 1. **Release preparation**
-   Cut a new release for all services maintained by CMI (such as GC Explorer and GC Landing Page), as well as services for which CMI provides managed wrappers (such as Superset and GC CoMapeo Cloud).
+   Cut a new release for all services maintained by CMI (such as GC Explorer and GC Landing Page), as well as services for which CMI provides managed wrappers (such as Superset).
 
 2. **Staging deployment and validation**
    Deploy the new service versions to a staging environment and monitor them over a period of approximately three weeks to ensure stability and performance.

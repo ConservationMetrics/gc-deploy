@@ -7,12 +7,11 @@ services:
       - 8000
     restart: unless-stopped
     volumes:
-      - $$cap_appname-data:/data
+      - $$cap_appname-data:/usr/src/app/data
     environment:
       SERVER_BEARER_TOKEN: $$cap_server_bearer_token
       SERVER_NAME: $$cap_server_name
       ALLOWED_PROJECTS: $$cap_allowed_projects
-      STORAGE_DIR: /data
     caproverExtra:
       containerHttpPort: 8080
 
@@ -25,13 +24,13 @@ caproverOneClickApp:
   displayName: CoMapeo Archive Server
   isOfficial: true   # Only if all images used here are official or from a trusted source.
   description: A self-hosted archive server for CoMapeo.
-  documentation: https://github.com/conservationmetrics/gc-comapeo-cloud
+  documentation: https://github.com/digidem/comapeo-cloud
   variables:
     - id: '$$cap_comapeocloud_docker_image'
       label: CoMapeo Archive Server Docker Image
-      defaultValue: 'communityfirst/gc-comapeo-cloud:0.4.0'
-      validRegex: /^communityfirst\/gc-comapeo-cloud:[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/
-      description: Check out the tag version on https://hub.docker.com/r/communityfirst/gc-comapeo-cloud
+      defaultValue: 'ghcr.io/digidem/comapeo-cloud:1.0.0'
+      validRegex: /^ghcr\.io\/digidem\/comapeo-cloud:[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/
+      description: Check out the tag version on https://hub.docker.com/r/ghcr.io/digidem/comapeo-cloud
 
     - id: '$$cap_server_bearer_token'
       label: Token for authenticating API requests.
