@@ -15,7 +15,7 @@ trap 'echo "Cleaning up temporary directory..." && rm -rf "$TEMP_DIR"' EXIT
 # Set up paths
 REPO_ROOT_DIR=$(git rev-parse --show-toplevel)
 BUILD_OUTPUT_DIR="$REPO_ROOT_DIR/build/one-click-apps"
-CUSTOM_APPS_DIR="$REPO_ROOT_DIR/caprover/one-click-apps/v4"
+CUSTOM_APPS_DIR="$REPO_ROOT_DIR/caprover/one-click-apps/v5"
 
 echo "Cleaning up previous builds..."
 rm -rf "$BUILD_OUTPUT_DIR"
