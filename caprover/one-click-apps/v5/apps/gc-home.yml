@@ -1,0 +1,120 @@
+captainVersion: 5
+
+services:
+  $$cap_appname:
+    image: $$cap_gc_home_docker_image
+    restart: unless-stopped
+    volumes:
+      # GC Home serves files from /srv/datalake
+      - /mnt/persistent-storage:/srv
+    environment:
+      NUXT_SESSION_PASSWORD: $$cap_session_password
+      NUXT_FILE_SHARE_ENCRYPTION_KEY: $$cap_file_share_encryption_key
+
+      NUXT_DB_HOST: $$cap_postgres_host
+      NUXT_DB_PORT: $$cap_postgres_port
+      NUXT_DB_USER: $$cap_postgres_user
+      NUXT_DB_PASSWORD: $$cap_postgres_pass
+      NUXT_DB_SSL: $$cap_postgres_ssl
+      NUXT_CONFIG_DATABASE: $$cap_postgres_config_database
+      NUXT_DATABASE: $$cap_postgres_database
+
+      NUXT_PUBLIC_AUTH_STRATEGY: "auth0"
+      NUXT_OAUTH_AUTH0_DOMAIN: $$cap_auth0_domain
+      NUXT_OAUTH_AUTH0_CLIENT_ID: $$cap_auth0_client_id
+      NUXT_OAUTH_AUTH0_CLIENT_SECRET: $$cap_auth0_client_secret
+
+      NUXT_PUBLIC_BASE_URL: https://$$cap_appname.$$cap_root_domain
+      NUXT_PUBLIC_COMMUNITY_NAME: $$cap_community_name
+      NUXT_PUBLIC_ROOT_DOMAIN: $$cap_community_root_domain
+
+    caproverExtra:
+      containerHttpPort: "8080"
+
+caproverOneClickApp:
+  variables:
+    - id: "$$cap_gc_home_docker_image"
+      label: GC Home Docker Image
+      defaultValue: "communityfirst/guardianconnector-home:20261228-113"
+      validRegex: /^communityfirst\/guardianconnector-home:[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/
+      description: Check out the tag version on https://hub.docker.com/r/communityfirst/guardianconnector-home
+
+    - id: "$$cap_postgres_host"
+      label: Postgres service host name
+      defaultValue: "srv-captain--postgres"
+      description: If self-hosted, copy the value from /#/apps/details/postgres
+    - id: "$$cap_postgres_port"
+      label: Postgres service port
+      defaultValue: "5432"
+    - id: "$$cap_postgres_ssl"
+      label: Use SSL to connect to postgres?
+      defaultValue: "false"
+      description: Likely to be true if using an external PostgreSQL server, or false if hosting postgres in Caprover.
+    - id: "$$cap_postgres_user"
+      label: Postgres user
+      description: If self-hosted, copy the value from /#/apps/details/postgres
+    - id: "$$cap_postgres_pass"
+      label: Postgres password
+      description: If self-hosted, copy the value from /#/apps/details/postgres
+    - id: "$$cap_postgres_config_database"
+      label: Name of the configuration database inside Postgres
+      defaultValue: "guardianconnector"
+      description: Stores GC Home settings. Must already exist; tables are created on startup.
+    - id: "$$cap_postgres_database"
+      label: Name of the warehouse database inside Postgres
+      defaultValue: "warehouse"
+      description: Stores the datasets shown in views. Must already exist.
+
+    - id: "$$cap_session_password"
+      label: Session Password
+      defaultValue: "$$cap_gen_random_hex(64)"
+      validRegex: /^.{32,}$/
+      description: Used for session encryption. At least 32 characters.
+    - id: "$$cap_file_share_encryption_key"
+      label: File Share Encryption Key
+      defaultValue: "$$cap_gen_random_hex(64)"
+      validRegex: /^[a-fA-F0-9]{64}$/
+      description: Exactly 64 hex characters. Keep it stable, and reuse the existing key when reinstalling; otherwise existing share URLs can no longer be copied again.
+
+    - id: "$$cap_auth0_domain"
+      label: Auth0 Domain
+      description: Tenant hostname, without https:// or a trailing slash
+      validRegex: /^[a-zA-Z0-9.-]+$/
+    - id: "$$cap_auth0_client_id"
+      label: Auth0 Client ID
+      validRegex: /.+/
+    - id: "$$cap_auth0_client_secret"
+      label: Auth0 Client Secret
+      validRegex: /.+/
+
+    - id: "$$cap_community_name"
+      label: Community Name (alias)
+      description: The alias of the community (e.g. springfield in springfield.example.net). Used to build links to the other apps.
+      validRegex: /.+/
+    - id: "$$cap_community_root_domain"
+      label: Community Root Domain
+      defaultValue: "guardianconnector.net"
+      description: Domain after the community alias (e.g. example.net in springfield.example.net)
+
+  instructions:
+    start: |-
+      The central web application of Guardian Connector: links to other apps, dataset views, a file browser, and people management.
+
+      Before installing, you need:
+
+      - A PostgreSQL server (external, or a One-Click App on this instance) with the configuration and warehouse databases already created.
+      - An Auth0 Regular Web Application. Authentication cannot be disabled.
+      - The directory /mnt/persistent-storage on the host. Files are served from its "datalake" subdirectory, which must be writable by UID 1000.
+    end: |-
+      GC Home is deploying and will be available within a minute.
+
+      To finish setup:
+
+      1. Enable HTTPS for the app in CapRover.
+      2. In Auth0, add https://$$cap_appname.$$cap_root_domain/login to Allowed Callback URLs, and https://$$cap_appname.$$cap_root_domain to Allowed Logout URLs.
+
+      If you later serve GC Home from another domain, update NUXT_PUBLIC_BASE_URL and both Auth0 URLs to match.
+  displayName: Guardian Connector Home
+  isOfficial: true # Only if all images used here are official or from a trusted source.
+  description: The central Guardian Connector app, with app links, dataset views, a file browser, and people management.
+  documentation: https://github.com/ConservationMetrics/gc-home
