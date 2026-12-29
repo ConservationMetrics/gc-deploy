@@ -35,9 +35,9 @@ caproverOneClickApp:
   variables:
     - id: "$$cap_gc_home_docker_image"
       label: GC Home Docker Image
-      defaultValue: "communityfirst/guardianconnector-home:20261228-113"
-      validRegex: /^communityfirst\/guardianconnector-home:[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/
-      description: Check out the tag version on https://hub.docker.com/r/communityfirst/guardianconnector-home
+      defaultValue: "ghcr.io/conservationmetrics/gc-home:20261229-118"
+      validRegex: /^ghcr\.io\/conservationmetrics\/gc-home:[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/
+      description: "Check out the tag version on https://ghcr.io/conservationmetrics/gc-home (docker pull ghcr.io/conservationmetrics/gc-home:<tag>)"
 
     - id: "$$cap_postgres_host"
       label: Postgres service host name
